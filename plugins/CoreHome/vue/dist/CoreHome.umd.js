@@ -12255,11 +12255,24 @@ var __async = (__this, __arguments, generator) => {
     return targets;
   }
   function setupAutoClear(el, delay) {
+    if (el.dataset.autoClearEnabled === "true") {
+      return;
+    }
     let timeoutId;
+    let intervalId;
     let lastValue = el.value;
     const clearValue = () => {
+      if (el.value === "") {
+        return;
+      }
       el.value = "";
       el.dispatchEvent(new Event("input"));
+      el.dispatchEvent(new Event("change"));
+      lastValue = "";
+      if (timeoutId !== void 0) {
+        clearTimeout(timeoutId);
+        timeoutId = void 0;
+      }
     };
     const resetTimer = () => {
       if (timeoutId) clearTimeout(timeoutId);
@@ -12267,10 +12280,39 @@ var __async = (__this, __arguments, generator) => {
     };
     const inputListener = () => resetTimer();
     const changeListener = () => resetTimer();
+    let pageHideListener;
+    const teardown = (clearField) => {
+      if (timeoutId !== void 0) {
+        clearTimeout(timeoutId);
+      }
+      if (intervalId !== void 0) {
+        clearInterval(intervalId);
+      }
+      el.removeEventListener("input", inputListener);
+      el.removeEventListener("change", changeListener);
+      if (pageHideListener) {
+        window.removeEventListener("pagehide", pageHideListener);
+      }
+      delete el.dataset.autoClearEnabled;
+      delete el.onUmounted;
+      lastValue = "";
+      if (clearField) {
+        el.value = "";
+      }
+    };
+    pageHideListener = (event) => {
+      if (event.persisted) {
+        clearValue();
+        lastValue = "";
+        return;
+      }
+      teardown(true);
+    };
     el.addEventListener("input", inputListener);
     el.addEventListener("change", changeListener);
     el.dataset.autoClearEnabled = "true";
-    const intervalId = setInterval(() => {
+    window.addEventListener("pagehide", pageHideListener);
+    intervalId = setInterval(() => {
       if (el.value !== lastValue) {
         lastValue = el.value;
         resetTimer();
@@ -12278,11 +12320,7 @@ var __async = (__this, __arguments, generator) => {
     }, 300);
     el.onUmounted = {
       cleanup() {
-        clearTimeout(timeoutId);
-        clearInterval(intervalId);
-        el.removeEventListener("input", inputListener);
-        el.removeEventListener("change", changeListener);
-        delete el.dataset.autoClearEnabled;
+        teardown(false);
       }
     };
   }
@@ -12297,7 +12335,6 @@ var __async = (__this, __arguments, generator) => {
       targets.forEach((e) => {
         if (e.onUmounted && typeof e.onUmounted.cleanup === "function") {
           e.onUmounted.cleanup();
-          delete e.onUmounted;
         }
       });
     }
