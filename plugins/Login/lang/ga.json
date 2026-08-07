@@ -77,6 +77,7 @@
         "PasswordResetEmailAppTokens": "Má athraítear do phasfhocal, ní chúlghairfear do chomharthaí a bhaineann go sonrach leis an aip go huathoibríoch. Má tá amhras ort go bhfuil rochtain neamhúdaraithe agat, scrios na comharthaí atá agat faoi láthair agus giniúint cinn nua sa rannán um bhainistiú comharthaí.",
         "PasswordResetEmailLinkCancel": "Níorbh é seo mise",
         "PasswordResetEmailLinkReset": "Athshocraigh do phasfhocal",
+        "PasswordResetEmailLinkValidity": "Rachaidh an nasc seo in éag i %1$s ar chúiseanna slándála.",
         "PasswordResetEmailSubject": "Athshocraigh pasfhocal do chuntais Matomo",
         "PasswordsDoNotMatch": "Pasfhocail mhímheaitseála.",
         "PleaseNote": "Tabhair faoi deara le do thoil",
