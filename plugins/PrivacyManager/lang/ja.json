@@ -235,6 +235,7 @@
         "UseDeleteReports": "定期的にデータベースから古いリポートを削除",
         "UseSiteSpecificSettings": "このサイト専用のカスタム設定を使用する",
         "UseSiteSpecificSettingsHelpText": "デフォルトでは、各サイトは、%1$システム設定%2$s で Matomo インスタンス全体に対して定義された匿名化設定を使用します。「%3$s」オプションを選択すると、この特定のサイトごとに各設定を上書きすることができます。",
+        "UseSystemSettings": "システム設定を使用する",
         "UsersOptOut": "ユーザーオプトアウト",
         "ViewPrivacyComplianceOverview": "プライバシーコンプライアンスの概要を表示する",
         "VisitColumns": "コラムを見る",
