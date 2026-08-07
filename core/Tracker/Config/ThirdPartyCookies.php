@@ -67,9 +67,14 @@ class ThirdPartyCookies implements
         return $currentValue === $policyValues[$policy];
     }
 
-    public static function getComplianceRequirementNote(?int $idSite = null): string
+    public static function getWhatItDoes(?int $idSite = null): string
     {
-        return Piwik::translate('General_ThirdPartyCookieSettingNote');
+        return Piwik::translate('General_ThirdPartyCookieComplianceDescription');
+    }
+
+    public static function getImpact(?int $idSite = null): string
+    {
+        return Piwik::translate('General_ThirdPartyCookieComplianceImpact');
     }
 
     public static function getPolicySettingId(): string
@@ -94,6 +99,11 @@ class ThirdPartyCookies implements
     public static function getTitle(): string
     {
         return Piwik::translate('General_ThirdPartyCookieSettingTitle');
+    }
+
+    public static function getComplianceTitle(?int $idSite = null): string
+    {
+        return Piwik::translate('General_ThirdPartyCookieComplianceTitle');
     }
 
     public static function getInstance(?int $idSite = null): self

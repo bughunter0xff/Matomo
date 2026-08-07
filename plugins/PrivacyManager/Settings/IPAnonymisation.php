@@ -63,10 +63,14 @@ class IPAnonymisation implements CustomSettingInterface, PolicyComparisonInterfa
         return Piwik::translate('PrivacyManager_AnonymizeIpPolicySettingTitle');
     }
 
-    public static function getComplianceRequirementNote(?int $idSite = null): string
+    public static function getWhatItDoes(?int $idSite = null): string
     {
-        // TODO add dynamic messaging
-        return Piwik::translate('PrivacyManager_AnonymizeIpPolicySettingRequirementNote');
+        return Piwik::translate('PrivacyManager_AnonymizeIpPolicyComplianceDescription');
+    }
+
+    public static function getImpact(?int $idSite = null): string
+    {
+        return Piwik::translate('PrivacyManager_AnonymizeIpPolicyComplianceImpact');
     }
 
     public static function getInlineHelp(): string

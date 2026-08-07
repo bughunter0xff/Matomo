@@ -668,9 +668,10 @@ class API extends \Piwik\Plugin\API
         $settingsUnderPolicy = PolicyManager::getAllControlledSettings($policy, $idSite);
         foreach ($settingsUnderPolicy as $setting) {
             $payload['complianceRequirements'][] = [
-                'name' => $setting::getTitle(),
+                'name' => $setting::getComplianceTitle($idSite),
                 'value' => $setting::isCompliant($policy, $idSite) ? 'compliant' : 'non_compliant',
-                'notes' => $setting::getComplianceRequirementNote($idSite),
+                'notes' => $setting::getWhatItDoes($idSite),
+                'impact' => $setting::getImpact($idSite),
             ];
         }
         $unknownSettings = PolicyManager::getAllUnknownSettings($policy);
@@ -679,6 +680,7 @@ class API extends \Piwik\Plugin\API
                 'name' => $unknownSetting['title'],
                 'value' => 'unknown',
                 'notes' => $unknownSetting['note'],
+                'impact' => $unknownSetting['impact'] ?? '',
             ];
         }
         return $payload;

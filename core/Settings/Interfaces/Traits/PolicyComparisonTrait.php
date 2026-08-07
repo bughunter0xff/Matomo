@@ -94,14 +94,37 @@ trait PolicyComparisonTrait
         return false;
     }
 
-    public static function getWhatItDoes(): string
+    public static function getWhatItDoes(?int $idSite = null): string
     {
         return '';
     }
 
-    public static function getImpact(): string
+    public static function getImpact(?int $idSite = null): string
     {
         return '';
+    }
+
+    /**
+     * @deprecated since Matomo 6.0.0 — use {@link getWhatItDoes()} instead.
+     *
+     * Delegates so that settings which already moved to getWhatItDoes() need not define both,
+     * and so third-party callers of this method keep receiving the same text.
+     */
+    public static function getComplianceRequirementNote(?int $idSite = null): string
+    {
+        return static::getWhatItDoes($idSite);
+    }
+
+    /**
+     * Name to show for this setting on the compliance dashboard.
+     *
+     * The dashboard phrases every row as the state the policy requires, which reads differently
+     * from the setting's own name. Override this where getTitle() would read wrong there. It
+     * defaults to getTitle() so that implementers using this trait keep working unchanged.
+     */
+    public static function getComplianceTitle(?int $idSite = null): string
+    {
+        return static::getTitle();
     }
 
     /**

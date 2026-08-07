@@ -13,7 +13,6 @@ use Piwik\Piwik;
 use Piwik\Plugins\PrivacyManager\Settings\CompliancePolicyEnforcedSetting;
 use Piwik\Policy\CnilPolicy;
 use Piwik\Site;
-use Piwik\Url;
 
 class EcommerceRestricted extends CompliancePolicyEnforcedSetting
 {
@@ -22,35 +21,26 @@ class EcommerceRestricted extends CompliancePolicyEnforcedSetting
         return Piwik::translate('Ecommerce_EcommercePolicySettingTitle');
     }
 
-    public static function getComplianceRequirementNote(?int $idSite = null): string
+    public static function getComplianceTitle(?int $idSite = null): string
     {
-        $idSites = self::getIdSitesToCheck($idSite);
-
-        if (!self::hasEcommerceEnabledSite($idSites)) {
-            return self::getCompliantMessage($idSite, $idSites);
-        }
-
-        if (self::getInstance($idSite)->getValue() === false) {
-            return Piwik::translate('Ecommerce_EcommercePolicySettingNonCompliantNote');
-        }
-
-        $manageUrl = 'index.php' . Url::getCurrentQueryStringWithParametersModified(self::getManageParams($idSite));
-
-        return Piwik::translate('Ecommerce_EcommercePolicySettingRequirementNote', ['<a href="' . $manageUrl . '">', '</a>']);
+        return Piwik::translate('Ecommerce_EcommercePolicyComplianceTitle');
     }
 
-    private static function getManageParams(?int $idSite): array
+    public static function getWhatItDoes(?int $idSite = null): string
     {
-        $params = [
-            'module' => 'SitesManager',
-            'action' => 'index',
-        ];
+        $keys = self::getComplianceStateTranslationKeys($idSite);
 
-        if ($idSite !== null) {
-            $params['idSite'] = $idSite;
-        }
+        // The closing paragraph is identical in all three states, so it lives in its own key rather
+        // than being repeated in each. Both keys are complete, standalone paragraphs, so the block
+        // separator belongs here and not inside a translation where it could be dropped per locale.
+        return Piwik::translate($keys['description'])
+            . '<br /><br />'
+            . Piwik::translate('Ecommerce_EcommercePolicyComplianceDescriptionRationale');
+    }
 
-        return $params;
+    public static function getImpact(?int $idSite = null): string
+    {
+        return Piwik::translate(self::getComplianceStateTranslationKeys($idSite)['impact']);
     }
 
     public static function isCompliant(string $policy, ?int $idSite = null): bool
@@ -74,6 +64,39 @@ class EcommerceRestricted extends CompliancePolicyEnforcedSetting
         ];
     }
 
+    /**
+     * Resolves the description and impact keys for the current ecommerce state.
+     *
+     * Both compliance columns describe the same three states, so they take their keys from this one
+     * place and cannot end up describing different states within the same row.
+     *
+     * A non-null $idSite always resolves to exactly one site, so it alone distinguishes the
+     * single-site wording from the all-websites wording.
+     *
+     * @return array{description: string, impact: string}
+     */
+    private static function getComplianceStateTranslationKeys(?int $idSite): array
+    {
+        if (self::hasEcommerceEnabledSite(self::getIdSitesToCheck($idSite))) {
+            return [
+                'description' => 'Ecommerce_EcommercePolicyComplianceDescription',
+                'impact' => 'Ecommerce_EcommercePolicyComplianceImpact',
+            ];
+        }
+
+        if ($idSite !== null) {
+            return [
+                'description' => 'Ecommerce_EcommercePolicyComplianceDescriptionNoEcommerceSingle',
+                'impact' => 'Ecommerce_EcommercePolicyComplianceImpactNoEcommerceSingle',
+            ];
+        }
+
+        return [
+            'description' => 'Ecommerce_EcommercePolicyComplianceDescriptionNoEcommerceAll',
+            'impact' => 'Ecommerce_EcommercePolicyComplianceImpactNoEcommerceAll',
+        ];
+    }
+
     private static function getIdSitesToCheck(?int $idSite): array
     {
         if ($idSite === null) {
@@ -94,14 +117,5 @@ class EcommerceRestricted extends CompliancePolicyEnforcedSetting
         }
 
         return false;
-    }
-
-    private static function getCompliantMessage(?int $idSite, array $idSites): string
-    {
-        if ($idSite !== null && count($idSites) === 1) {
-            return Piwik::translate('Ecommerce_EcommercePolicySettingCompliantSingle');
-        }
-
-        return Piwik::translate('Ecommerce_EcommercePolicySettingCompliantAll');
     }
 }

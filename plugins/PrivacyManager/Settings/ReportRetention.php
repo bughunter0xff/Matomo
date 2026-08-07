@@ -67,10 +67,25 @@ class ReportRetention implements
         return Piwik::translate('PrivacyManager_RetentionPeriodPolicySettingTitle');
     }
 
-    public static function getComplianceRequirementNote(?int $idSite = null): string
+    public static function getComplianceTitle(?int $idSite = null): string
+    {
+        return Piwik::translate('PrivacyManager_RetentionPeriodPolicyComplianceTitle');
+    }
+
+    public static function getWhatItDoes(?int $idSite = null): string
     {
         $currentValue = self::getInstance($idSite)->getValue();
-        return Piwik::translate('PrivacyManager_RetentionPeriodPolicySettingRequirementNote', $currentValue);
+        $maxValue = self::getPolicyRequirements()[CnilPolicy::class];
+        return Piwik::translate(
+            'PrivacyManager_RetentionPeriodPolicyComplianceDescription',
+            [$currentValue, $maxValue]
+        );
+    }
+
+    public static function getImpact(?int $idSite = null): string
+    {
+        $currentValue = self::getInstance($idSite)->getValue();
+        return Piwik::translate('PrivacyManager_RetentionPeriodPolicyComplianceImpact', $currentValue);
     }
 
     public static function getInlineHelp(): string

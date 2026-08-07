@@ -64,9 +64,19 @@ class ReferrerAnonymisation implements CustomSettingInterface, PolicyComparisonI
         return Piwik::translate('PrivacyManager_ReferrerAnonymizationSettingTitle');
     }
 
-    public static function getComplianceRequirementNote(?int $idSite = null): string
+    public static function getComplianceTitle(?int $idSite = null): string
     {
-        return Piwik::translate('PrivacyManager_ReferrerAnonymizationSettingRequirementNote');
+        return Piwik::translate('PrivacyManager_ReferrerAnonymizationComplianceTitle');
+    }
+
+    public static function getWhatItDoes(?int $idSite = null): string
+    {
+        return Piwik::translate('PrivacyManager_ReferrerAnonymizationComplianceDescription');
+    }
+
+    public static function getImpact(?int $idSite = null): string
+    {
+        return Piwik::translate('PrivacyManager_ReferrerAnonymizationComplianceImpact');
     }
 
     public static function getInlineHelp(): string

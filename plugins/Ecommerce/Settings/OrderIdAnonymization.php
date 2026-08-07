@@ -54,9 +54,19 @@ class OrderIdAnonymization implements
         return Piwik::translate('Ecommerce_OrderIdAnonymizationSettingTitle');
     }
 
-    public static function getComplianceRequirementNote(?int $idSite = null): string
+    public static function getComplianceTitle(?int $idSite = null): string
     {
-        return Piwik::translate('Ecommerce_OrderIdAnonymizationSettingRequirementNote');
+        return Piwik::translate('Ecommerce_OrderIdAnonymizationComplianceTitle');
+    }
+
+    public static function getWhatItDoes(?int $idSite = null): string
+    {
+        return Piwik::translate('Ecommerce_OrderIdAnonymizationComplianceDescription');
+    }
+
+    public static function getImpact(?int $idSite = null): string
+    {
+        return Piwik::translate('Ecommerce_OrderIdAnonymizationComplianceImpact');
     }
 
     public static function getInlineHelp(): string
